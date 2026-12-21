@@ -59,20 +59,33 @@ CATEGORY_NAMES = {
 # A restrained custom theme: navy navigation, violet accent and light content area.
 st.markdown("""
 <style>
-:root { --ink:#202943; --muted:#68738a; --accent:#5146c8; --line:#e4e7f0; }
-.stApp { background:#f5f6fb; color:var(--ink); }
-.block-container { padding-top:1.5rem; padding-bottom:2rem; max-width:1500px; }
-[data-testid="stSidebar"] { background:#202a43; }
-[data-testid="stSidebar"] * { color:#f7f8fc !important; }
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color:#d8deed !important; }
-[data-testid="stMetric"] { background:#fff; border:1px solid var(--line); padding:16px 18px; border-radius:12px; box-shadow:0 2px 8px rgba(31,43,70,.04); }
-[data-testid="stMetricLabel"] { color:#66718a !important; }
-[data-testid="stMetricValue"] { color:#202943 !important; font-weight:700; }
-div[data-testid="stVerticalBlockBorderWrapper"] { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
-.stButton > button, .stFormSubmitButton > button { background:#5146c8; color:white; border:0; border-radius:8px; min-height:42px; font-weight:600; }
-.stButton > button:hover, .stFormSubmitButton > button:hover { background:#4036ae; color:white; border:0; }
-h1,h2,h3 { color:#202943; letter-spacing:-.02em; }
-.small-note { color:#68738a; font-size:13px; }
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap');
+:root { --forest:#1f3a2e; --moss:#6b8f5e; --clay:#c8553d; --cream:#faf6ef; --sand:#efe7d8; --ink:#2b2a26; --muted:#7a766b; }
+html, body, .stApp, [class*="css"] { font-family:'DM Sans',sans-serif; }
+.stApp { background:var(--cream); color:var(--ink); }
+.block-container { padding-top:1.2rem; padding-bottom:2rem; max-width:1300px; }
+header[data-testid="stHeader"] { background:transparent; }
+h1,h2,h3,h4 { font-family:'Fraunces',serif !important; color:var(--forest) !important; letter-spacing:-.01em; }
+[data-testid="stSidebar"] { background:var(--forest); }
+[data-testid="stSidebar"] * { color:#f3ecdc !important; }
+[data-testid="stSidebar"] h2 { font-family:'Fraunces',serif !important; }
+[data-testid="stSidebar"] [role="radiogroup"] label { padding:8px 10px; border-radius:10px; margin-bottom:2px; }
+[data-testid="stSidebar"] [role="radiogroup"] label:hover { background:rgba(255,255,255,.08); }
+[data-testid="stMetric"] { background:#fff; border:1px solid var(--sand); border-left:5px solid var(--clay); padding:14px 18px; border-radius:6px 16px 16px 6px; }
+[data-testid="stMetricLabel"] { color:var(--muted) !important; }
+[data-testid="stMetricValue"] { font-family:'Fraunces',serif; color:var(--forest) !important; font-weight:800; }
+div[data-testid="stVerticalBlockBorderWrapper"] { background:#fff; border:1px solid var(--sand); border-radius:16px; padding:14px 16px; }
+.stButton > button, .stFormSubmitButton > button { background:var(--clay); color:#fff; border:0; border-radius:999px; min-height:44px; font-weight:700; }
+.stButton > button:hover, .stFormSubmitButton > button:hover { background:#a8432e; color:#fff; border:0; }
+.hero { background:radial-gradient(circle at 85% 20%, #2f5a45 0%, var(--forest) 60%); border-radius:22px; padding:34px 38px; margin-bottom:22px; position:relative; overflow:hidden; }
+.hero .pill { display:inline-block; background:var(--clay); color:#fff; font-size:12px; font-weight:700; letter-spacing:.08em; padding:5px 12px; border-radius:999px; }
+.hero h1 { font-family:'Fraunces',serif !important; color:#faf6ef !important; font-size:2.4rem; margin:12px 0 6px; line-height:1.1; }
+.hero p { color:#d9d2bf; margin:0; font-size:15px; max-width:640px; }
+.hero .shroom { position:absolute; right:34px; top:14px; font-size:92px; opacity:.9; }
+.step { background:#fff; border:1px solid var(--sand); border-radius:16px; padding:18px 20px; height:100%; }
+.step .num { width:34px; height:34px; border-radius:50%; background:var(--forest); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; margin-bottom:10px; }
+.step b { color:var(--forest); font-size:16px; }
+.step p { color:var(--muted); font-size:14px; margin:6px 0 0; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -128,16 +141,31 @@ with st.sidebar:
     st.divider()
     st.caption("Group project · Academic demonstration")
 
-# Header
-head_left, head_right = st.columns([5, 1])
-with head_left:
-    st.title("Explainable Mushroom Classification")
-    st.caption("Using Bernoulli Naive Bayes · UCI Mushroom dataset")
-with head_right:
-    st.markdown("<div style='text-align:right;padding-top:18px;color:#5146c8;font-weight:650'>AI / ML PROJECT</div>", unsafe_allow_html=True)
+# Hero header
+HERO_TEXT = {
+    "Overview": "Can a Bayesian model tell edible from poisonous mushrooms? Explore the data and results.",
+    "Predict mushroom": "Pick the mushroom's features and see the probability for each class.",
+    "Results & analysis": "How well does Naive Bayes do on unseen test data?",
+    "Model comparison": "Naive Bayes vs Decision Tree, side by side.",
+    "About project": "Dataset, method and settings used in this project.",
+}
+st.markdown(f"""
+<div class="hero">
+  <div class="shroom">🍄</div>
+  <span class="pill">BAYESIAN ML · GROUP PROJECT</span>
+  <h1>Mushroom Classifier</h1>
+  <p>{HERO_TEXT[page]}</p>
+</div>
+""", unsafe_allow_html=True)
 
 if page == "Overview":
-    st.subheader("Project overview")
+    st.markdown("### How to use this app")
+    h1, h2, h3 = st.columns(3)
+    h1.markdown('<div class="step"><div class="num">1</div><b>Explore</b><p>See the dataset size, class balance and how accurate each model is (this page).</p></div>', unsafe_allow_html=True)
+    h2.markdown('<div class="step"><div class="num">2</div><b>Predict</b><p>Open <i>Predict mushroom</i> in the left menu, choose features, press Analyse. Tip: use the example buttons.</p></div>', unsafe_allow_html=True)
+    h3.markdown('<div class="step"><div class="num">3</div><b>Understand</b><p>Check <i>Results</i> and <i>Model comparison</i> to see errors, precision, recall and the baseline.</p></div>', unsafe_allow_html=True)
+    st.write("")
+    st.markdown("### Project overview")
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Dataset records", f"{len(df):,}")
     c2.metric("Input features", f"{X.shape[1]}")
@@ -151,24 +179,24 @@ if page == "Overview":
             counts = df["class"].map({"e":"Edible", "p":"Poisonous"}).value_counts()
             fig, ax = plt.subplots(figsize=(5, 3.1))
             ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90,
-                   colors=["#4caa7a", "#f09a4a"], wedgeprops={"width":0.42, "edgecolor":"white"},
+                   colors=["#6b8f5e", "#c8553d"], wedgeprops={"width":0.42, "edgecolor":"white"},
                    textprops={"fontsize":10})
-            ax.set_title("Mushroom class labels", fontsize=12, color="#202943", pad=12)
+            ax.set_title("Mushroom class labels", fontsize=12, color="#1f3a2e", pad=12)
             fig.patch.set_alpha(0)
-            st.pyplot(fig, use_container_width=True)
+            st.pyplot(fig, width="stretch")
             plt.close(fig)
     with right:
         with st.container(border=True):
             st.markdown("### Model accuracy comparison")
             chart_data = pd.DataFrame({"Model":["Bernoulli Naive Bayes", "Decision Tree"], "Accuracy":[nb_acc, tree_acc]})
             fig, ax = plt.subplots(figsize=(6.8, 3.1))
-            bars = ax.bar(chart_data["Model"], chart_data["Accuracy"] * 100, color=["#5146c8", "#3984d6"], width=.55)
+            bars = ax.bar(chart_data["Model"], chart_data["Accuracy"] * 100, color=["#1f3a2e", "#c8553d"], width=.55)
             ax.set_ylim(0, 105); ax.set_ylabel("Accuracy (%)"); ax.grid(axis="y", alpha=.22); ax.set_axisbelow(True)
             ax.spines[["top", "right"]].set_visible(False)
             ax.tick_params(axis="x", labelsize=9)
             for bar, value in zip(bars, chart_data["Accuracy"]):
                 ax.text(bar.get_x()+bar.get_width()/2, bar.get_height()+1.2, f"{value:.2%}", ha="center", fontsize=10, weight="bold")
-            fig.tight_layout(); st.pyplot(fig, use_container_width=True); plt.close(fig)
+            fig.tight_layout(); st.pyplot(fig, width="stretch"); plt.close(fig)
     st.info("The scores shown here are calculated from the same stratified 70/30 test split (random_state=42).")
 
 elif page == "Predict mushroom":
@@ -178,6 +206,22 @@ elif page == "Predict mushroom":
     # Commonly discussed attributes are placed first; remaining fields are available below.
     primary = ["odor", "gill-size", "cap-color", "habitat", "bruises", "stalk-shape"]
     remaining = [f for f in features if f not in primary]
+    def option_map(feature):
+        values = sorted(X[feature].astype(str).unique().tolist())
+        mapping = CATEGORY_NAMES.get(feature, {})
+        return {f"{mapping.get(v, v.title())} ({v})": v for v in values}
+
+    def load_example(cls):
+        row = df[df["class"] == cls].iloc[0]
+        for f in features:
+            prefix = "main_" if f in primary else "more_"
+            st.session_state[prefix + f] = next(k for k, v in option_map(f).items() if v == row[f])
+
+    st.markdown("**Step 1:** load a ready-made example (or choose your own values).")
+    b1, b2, _ = st.columns([1, 1, 2])
+    b1.button("Load edible example", on_click=load_example, args=("e",), width="stretch")
+    b2.button("Load poisonous example", on_click=load_example, args=("p",), width="stretch")
+    st.markdown("**Step 2:** adjust any feature, then press **Analyse mushroom**.")
     selections = {}
     with st.form("mushroom_features"):
         st.markdown("#### Main characteristics")
@@ -198,7 +242,7 @@ elif page == "Predict mushroom":
                 with more_cols[i % 3]:
                     chosen = st.selectbox(feature.replace("-", " ").title(), list(options.keys()), key=f"more_{feature}")
                     selections[feature] = options[chosen]
-        submitted = st.form_submit_button("Analyse mushroom", use_container_width=True)
+        submitted = st.form_submit_button("Analyse mushroom", width="stretch")
 
     if submitted:
         sample = pd.DataFrame([[selections[f] for f in features]], columns=features)
@@ -236,12 +280,12 @@ elif page == "Results & analysis":
     with left:
         with st.container(border=True):
             st.markdown("### Confusion matrix")
-            st.dataframe(pd.DataFrame(matrix, index=["Actual edible", "Actual poisonous"], columns=["Predicted edible", "Predicted poisonous"]), use_container_width=True)
+            st.dataframe(pd.DataFrame(matrix, index=["Actual edible", "Actual poisonous"], columns=["Predicted edible", "Predicted poisonous"]), width="stretch")
     with right:
         with st.container(border=True):
             st.markdown("### Classification report")
             show = pd.DataFrame(report).T.loc[["Edible", "Poisonous", "accuracy", "macro avg", "weighted avg"]]
-            st.dataframe(show.round(3), use_container_width=True)
+            st.dataframe(show.round(3), width="stretch")
     missed = int(((y_test == "p") & (nb_pred == "e")).sum())
     st.warning(f"In this test split, {missed} poisonous examples were classified as edible. This is an important limitation of the model.")
 
@@ -252,7 +296,7 @@ elif page == "Model comparison":
         rep = classification_report(y_test, pred, labels=["e", "p"], target_names=["Edible", "Poisonous"], output_dict=True, zero_division=0)
         results.append({"Model":name, "Accuracy":accuracy_score(y_test,pred), "Precision (poisonous)":rep["Poisonous"]["precision"], "Recall (poisonous)":rep["Poisonous"]["recall"], "F1 (poisonous)":rep["Poisonous"]["f1-score"]})
     result_df = pd.DataFrame(results).set_index("Model")
-    st.dataframe(result_df.style.format("{:.2%}"), use_container_width=True)
+    st.dataframe(result_df.style.format("{:.2%}"), width="stretch")
     st.bar_chart(result_df[["Accuracy", "Precision (poisonous)", "Recall (poisonous)", "F1 (poisonous)"]])
     st.caption("Both models use the same train/test split and one-hot encoded input features. Results are specific to this split.")
 
